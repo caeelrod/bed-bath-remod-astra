@@ -1,0 +1,401 @@
+.plan-card {
+  padding: 20px;
+  border-radius: 16px;
+  background:
+    radial-gradient(#c9c6b956 0.75px, transparent 1px) 0 0/13px 13px,
+    #efede5;
+  align-self: start;
+  position: sticky;
+  top: 18px;
+  text-align: center;
+}
+.plan-card small {
+  font-size: 12px;
+}
+.plan-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.plan-tools .switch {
+  background: #e0ddd2;
+}
+.plan-tools .circle,
+.model .circle {
+  background: var(--paper);
+  width: 40px;
+  height: 40px;
+}
+.drawing,
+.model {
+  height: clamp(460px, 68svh, 850px);
+  width: 100%;
+  display: block;
+  margin: 10px 0;
+}
+.model {
+  position: relative;
+  cursor: grab;
+}
+.model:active {
+  cursor: grabbing;
+}
+.model .circle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.model canvas {
+  width: 100%;
+  height: 100%;
+}
+.plan-list {
+  display: grid;
+  gap: 6px;
+}
+.plan-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 9px 14px 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 520;
+}
+.plan-list button:hover,
+.plan-list button[aria-pressed="true"] {
+  border-color: var(--olive);
+  background: #ecefe6;
+}
+.plan-list button span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--pale);
+  border-radius: 50%;
+  font-size: 14px;
+  flex: none;
+}
+.plan-list button[aria-pressed="true"] span {
+  background: var(--olive);
+  color: white;
+}
+.plan-list small {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.measures,
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.measures {
+  margin-bottom: 16px;
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+  font: 32px News;
+}
+.measures small {
+  font: 14px DM;
+  margin-top: 4px;
+}
+.plans .btn {
+  margin-block: 24px;
+}
+.warning {
+  display: flex;
+  gap: 12px;
+  background: #f7e8dc;
+  padding: 16px;
+  border-radius: 10px;
+  color: #893e24;
+  font-size: 15px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  font-size: 15px;
+}
+summary {
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 540;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+.link {
+  display: inline-block;
+  margin-top: 16px;
+  text-decoration: underline;
+}
+.choice {
+  margin: 24px 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.choice select {
+  flex: 1;
+  min-width: 0;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+input[type="checkbox"] {
+  accent-color: var(--olive);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+.ledger {
+  background: var(--olive);
+  color: white;
+  padding: clamp(20px, 2vw, 42px);
+  margin-top: 28px;
+  border-radius: 16px;
+}
+.ledger h2 {
+  font-size: clamp(52px, 5vw, 88px);
+  margin: 12px 0;
+}
+.ledger small,
+.ledger p {
+  color: #f7f5e9;
+}
+.ledger p {
+  font-size: 14px;
+  margin: 18px 0 26px;
+}
+.inputs label {
+  font-size: 13px;
+}
+.inputs input {
+  display: block;
+  width: 100%;
+  padding: 9px 7px;
+  background: #ffffff12;
+  border-color: #ffffff4d;
+  color: white;
+  font-size: 16px;
+  margin-top: 6px;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.meter {
+  height: 8px;
+  border-radius: 8px;
+  background: #ffffff30;
+  position: relative;
+}
+.meter div {
+  background: #e3bc82;
+  height: 100%;
+  border-radius: 8px;
+}
+.meter i {
+  position: absolute;
+  background: white;
+  width: 2px;
+  height: 18px;
+  top: -5px;
+}
+.costs h2 {
+  margin-bottom: 12px;
+}
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr 20% 20%;
+  gap: 9px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  font-size: 15px;
+}
+.cost-row input {
+  text-align: right;
+  width: 100%;
+  padding: 8px;
+  font-size: 16px;
+}
+.cost-row input::placeholder {
+  color: #6e6a5f;
+  opacity: 1;
+}
+.cost-row small {
+  color: var(--gold);
+}
+.labels {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+  margin-top: 16px;
+}
+.labels span:first-child {
+  text-align: left;
+}
+.totals {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.progress {
+  margin: 32px 0 24px;
+  color: var(--olive);
+}
+progress {
+  width: 100%;
+  accent-color: var(--olive);
+  height: 12px;
+  display: block;
+  margin-top: 10px;
+}
+.timeline img {
+  height: 32svh;
+  margin: 15px 0;
+}
+.stages article {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 30px;
+  padding: 0 0 22px;
+}
+.stages h3 {
+  margin-top: 0;
+  font-size: 36px;
+}
+.stages .kicker {
+  margin-bottom: 12px;
+}
+.stages label {
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  position: relative;
+  padding: 10px 0;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.stages input {
+  position: absolute;
+  opacity: 0;
+}
+.stages input + span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid #bcb7a9;
+}
+.stages input:focus-visible + span {
+  outline: 2px solid var(--gold);
+}
+.stages input:checked + span {
+  background: var(--olive);
+  color: white;
+}
+.stages input:checked ~ span:last-child {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+@media (max-width: 980px) {
+  .page.two {
+    gap: 4vw;
+  }
+  .cost-row {
+    font-size: 14px;
+    grid-template-columns: 1fr 23% 22%;
+    gap: 6px;
+  }
+  .labels {
+    font-size: 12px;
+  }
+  .plan-list button {
+    font-size: 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .plan-card {
+    position: relative;
+    top: 0;
+    width: 100%;
+    padding: 12px;
+  }
+  .plans {
+    padding-top: 18px;
+  }
+  .drawing,
+  .model {
+    height: clamp(355px, 52svh, 530px);
+  }
+  .plan-card small {
+    font-size: 11px;
+  }
+  .plans h1 {
+    font-size: 38px;
+  }
+  .plans .kicker {
+    margin-bottom: 10px;
+  }
+  .plans section > p:first-of-type {
+    margin: 6px 0 14px;
+    font-size: 14px;
+  }
+  .cost-row {
+    grid-template-columns: 1fr minmax(68px, 23%) minmax(64px, 22%);
+  }
+  .budget,
+  .timeline {
+    gap: 32px;
+  }
+  .inputs {
+    gap: 6px;
+  }
+  .choice select {
+    font-size: 15px;
+  }
+  .measures small {
+    font-size: 12px;
+  }
+  .plan-list button {
+    padding: 7px;
+  }
+}
+.model .loft {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 13px;
+  border: 1px solid #ccc5b9;
+  background: var(--paper);
+  border-radius: 24px;
+  padding: 10px 14px;
+}
+.plan-card {
+  scroll-margin-top: 12px;
+}
+@media (max-width: 760px) {
+  .timeline img {
+    height: 24svh;
+  }
+}
